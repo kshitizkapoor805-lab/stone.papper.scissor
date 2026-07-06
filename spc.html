@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rock Paper Scissors Game</title>
+    <style>
+        body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#74ebd5,#ACB6E5);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    width:400px;
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+h1{
+    color:#333;
+}
+
+.buttons{
+    margin:20px 0;
+}
+
+button{
+    padding:12px 20px;
+    margin:8px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#3498db;
+    color:white;
+    transition:.3s;
+}
+
+button:hover{
+    background:#2980b9;
+    transform:scale(1.05);
+}
+
+.result{
+    margin-top:20px;
+}
+
+#winner{
+    color:#e74c3c;
+    margin-top:20px;
+}
+
+.reset{
+    background:#27ae60;
+}
+
+.reset:hover{
+    background:#219150;
+}
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Rock Paper Scissors</h1>
+
+        <div class="buttons">
+            <button onclick="playGame('Rock')">✊ Rock</button>
+            <button onclick="playGame('Paper')">✋ Paper</button>
+            <button onclick="playGame('Scissors')">✌ Scissors</button>
+        </div>
+
+        <div class="result">
+            <p id="userChoice">Your Choice:</p>
+            <p id="computerChoice">Computer Choice:</p>
+            <h2 id="winner"></h2>
+        </div>
+
+        <button class="reset" onclick="resetGame()">Reset</button>
+    </div>
+
+    <script>
+        function playGame(userChoice){
+
+    const choices = ["Rock","Paper","Scissors"];
+
+    const computerChoice =
+    choices[Math.floor(Math.random()*3)];
+
+    document.getElementById("userChoice").innerHTML =
+    "Your Choice: " + userChoice;
+
+    document.getElementById("computerChoice").innerHTML =
+    "Computer Choice: " + computerChoice;
+
+    let result = "";
+
+    if(userChoice === computerChoice){
+        result = "It's a Draw!";
+    }
+    else if(
+        (userChoice === "Rock" && computerChoice === "Scissors") ||
+        (userChoice === "Paper" && computerChoice === "Rock") ||
+        (userChoice === "Scissors" && computerChoice === "Paper")
+    ){
+        result = "🎉 You Win!";
+    }
+    else{
+        result = "😢 Computer Wins!";
+    }
+
+    document.getElementById("winner").innerHTML = result;
+}
+
+function resetGame(){
+
+    document.getElementById("userChoice").innerHTML = "Your Choice:";
+    document.getElementById("computerChoice").innerHTML = "Computer Choice:";
+    document.getElementById("winner").innerHTML = "";
+}
+    </script>
+
+</body>
+</html>
